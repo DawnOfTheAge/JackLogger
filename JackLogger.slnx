@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="JackLogger.Monitoring.Tests/JackLogger.Monitoring.Tests.csproj" />
+  <Project Path="JackLogger.Monitoring/JackLogger.Monitoring.csproj" />
+  <Project Path="JackLogger/JackLogger.csproj" />
+  <Project Path="JackLoggerClient/JackLoggerClient.csproj" />
+</Solution>

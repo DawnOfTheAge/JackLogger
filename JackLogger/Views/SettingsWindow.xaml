@@ -1,0 +1,160 @@
+<Window x:Class="JackLogger.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings — JackLogger"
+        Width="460" MinWidth="360"
+        SizeToContent="Height" MaxHeight="780"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanMinimize"
+        FontFamily="Segoe UI" FontSize="12"
+        Icon="/Resources/settings.ico"
+        Background="{DynamicResource AppBackgroundBrush}"
+        Foreground="{DynamicResource AppForegroundBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Settings content -->
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Margin="8,8,8,0">
+            <StackPanel>
+
+                <!-- ── Listener ───────────────────────────────────────────── -->
+                <GroupBox Header="Listener"
+                          Foreground="{DynamicResource AppForegroundBrush}"
+                          BorderBrush="{DynamicResource BorderBrush}">
+                    <Grid Margin="4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Label Grid.Row="0" Grid.Column="0" Content="Port:"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource AppForegroundBrush}"/>
+                        <TextBox Grid.Row="0" Grid.Column="1"
+                                 Text="{Binding ListenerPort, UpdateSourceTrigger=PropertyChanged}"
+                                 VerticalAlignment="Center" Margin="4,0"/>
+                        <Button Grid.Row="0" Grid.Column="2"
+                                Content="Apply Port"
+                                Command="{Binding ApplyPortCommand}"
+                                VerticalAlignment="Center"/>
+
+                        <!-- Validation error -->
+                        <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
+                                   Text="{Binding PortValidationError}"
+                                   Foreground="Red" FontSize="11" Margin="4,2,0,0">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding PortValidationError,
+                                                        Converter={StaticResource BoolToVisibilityConverter}}"
+                                                     Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </GroupBox>
+
+                <!-- ── Logging ───────────────────────────────────────────── -->
+                <GroupBox Header="Logging"
+                          Foreground="{DynamicResource AppForegroundBrush}"
+                          BorderBrush="{DynamicResource BorderBrush}">
+                    <StackPanel Margin="4">
+                        <CheckBox Content="Log to file"
+                                  IsChecked="{Binding LogToFile}"
+                                  Foreground="{DynamicResource AppForegroundBrush}"/>
+                        <TextBlock Text="Entries are written to Logs\Jack Logger &lt;startup time&gt;.txt"
+                                   FontSize="11" Foreground="Gray" Margin="20,2,0,0"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- ── Theme ─────────────────────────────────────────────── -->
+                <GroupBox Header="Theme"
+                          Foreground="{DynamicResource AppForegroundBrush}"
+                          BorderBrush="{DynamicResource BorderBrush}">
+                    <StackPanel Orientation="Horizontal" Margin="4">
+                        <RadioButton Content="Light"  IsChecked="{Binding IsLightTheme}"
+                                     Margin="0,0,12,0"
+                                     Foreground="{DynamicResource AppForegroundBrush}"/>
+                        <RadioButton Content="Dark"   IsChecked="{Binding IsDarkTheme}"
+                                     Margin="0,0,12,0"
+                                     Foreground="{DynamicResource AppForegroundBrush}"/>
+                        <RadioButton Content="System" IsChecked="{Binding IsSystemTheme}"
+                                     Foreground="{DynamicResource AppForegroundBrush}"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- ── Level Colors ──────────────────────────────────────── -->
+                <GroupBox Header="Level Colors"
+                          Foreground="{DynamicResource AppForegroundBrush}"
+                          BorderBrush="{DynamicResource BorderBrush}">
+                    <StackPanel Margin="4">
+                        <ItemsControl ItemsSource="{Binding LevelColorItems}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,3">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="90"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0"
+                                                   Text="{Binding Name}"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="{DynamicResource AppForegroundBrush}"/>
+                                        <Button Grid.Column="1"
+                                                Command="{Binding PickColorCommand}"
+                                                Height="26" HorizontalAlignment="Left" Width="100"
+                                                Background="{Binding ColorBrush}"
+                                                ToolTip="{Binding HexColor}">
+                                            <TextBlock Text="{Binding HexColor}"
+                                                       Foreground="White" FontSize="11"
+                                                       HorizontalAlignment="Center"/>
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Button Content="Reset to Defaults"
+                                Command="{Binding ResetColorsCommand}"
+                                HorizontalAlignment="Left"
+                                Margin="0,8,0,0"/>
+                    </StackPanel>
+                </GroupBox>
+
+        </StackPanel>
+        </ScrollViewer>
+
+        <!-- ── Bottom action buttons ─────────────────────────────────────── -->
+        <Border Grid.Row="1"
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0"
+                Background="{DynamicResource SecondaryBackgroundBrush}"
+                Padding="8,6">
+            <Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                    <Button Content="Reset All Settings"
+                            Command="{Binding ResetAllCommand}"
+                            Margin="0,0,8,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Save"
+                            Click="SaveButton_Click"
+                            Margin="0,0,8,0" IsDefault="True"/>
+                    <Button Content="Close"
+                            Click="CloseButton_Click" IsCancel="True"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

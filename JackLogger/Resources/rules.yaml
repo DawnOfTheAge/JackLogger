@@ -1,0 +1,24 @@
+rules:
+  - name: HighErrorRate
+    condition: "rate(level=ERROR) > 0.05"
+    window: 1m
+    cooldown: 5m
+    severity: critical
+
+  - name: HighCriticalRate
+    condition: "rate(level=Critical) > 0.01"
+    window: 1m
+    cooldown: 10m
+    severity: critical
+
+  - name: PaymentFailed
+    condition: "count(message~=payment_failed) >= 10"
+    window: 30s
+    cooldown: 2m
+    severity: high
+
+  - name: WorkerAbsent
+    condition: "absence(service=worker-3)"
+    window: 2m
+    cooldown: 10m
+    severity: warning

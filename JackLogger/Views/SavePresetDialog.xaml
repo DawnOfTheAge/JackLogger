@@ -1,0 +1,34 @@
+<Window x:Class="JackLogger.Views.SavePresetDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Save Filter Preset"
+        SizeToContent="Height" Width="320"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="12"
+        Background="{DynamicResource AppBackgroundBrush}"
+        Foreground="{DynamicResource AppForegroundBrush}">
+
+    <StackPanel Margin="16">
+
+        <TextBlock Text="PRESET NAME"
+                   FontSize="10" FontWeight="SemiBold"
+                   Foreground="{DynamicResource AccentBrush}"
+                   Margin="0,0,0,6"/>
+
+        <TextBox x:Name="NameBox"
+                 Text="{Binding PresetName, UpdateSourceTrigger=PropertyChanged}"
+                 KeyDown="OnKeyDown"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="CANCEL" IsCancel="True" Margin="0,0,8,0" Padding="10,5"/>
+            <Button x:Name="SaveButton" Content="SAVE"
+                    IsDefault="True"
+                    IsEnabled="{Binding IsNameValid}"
+                    Click="OnSave"
+                    Padding="10,5"/>
+        </StackPanel>
+
+    </StackPanel>
+
+</Window>
